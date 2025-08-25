@@ -1,0 +1,132 @@
+INSERT INTO Program VALUES (101, 'Computer Science', 'BSc in Computer Science', 3, 'Undergraduate', '30-June-2026'),
+INSERT INTO Program VALUES (102, 'Business Management', 'BBA in Business Management', 3, 'Undergraduate', '30-June-2026'),
+INSERT INTO Program VALUES (103, 'Mathematics', 'BSc in Mathematics', 3, 'Undergraduate', '30-June-2026'),
+INSERT INTO Program VALUES (104, 'Engineering', 'BTech in Engineering', 4, 'Undergraduate', '30-June-2027'),
+INSERT INTO Program VALUES (105, 'Information Technology', 'BSc in IT', 3, 'Undergraduate', '30-June-2026'),
+INSERT INTO Program VALUES (106, 'Electrical Engineering', 'BTech in Electrical Engineering', 4, 'Undergraduate', '30-June-2027'),
+INSERT INTO Program VALUES (107, 'Data Science', 'BSc in Data Science', 3, 'Undergraduate', '30-June-2026');
+
+
+
+INSERT INTO Student VALUES (201, 'Amit', 'Shrestha', 'amit@gmail.com', '01-August-2024', 'Kathmandu, Nepal', 101);
+INSERT INTO Student VALUES (202, 'Sita', 'Thapa', 'sita@gmail.com', '01-August-2024', 'Pokhara, Nepal', 102);
+INSERT INTO Student VALUES (203, 'Hari', 'Poudel', 'hari@gmail.com', '01-August-2024', 'Lalitpur, Nepal', 103);
+INSERT INTO Student VALUES (204, 'Nisha', 'Gautam', 'nisha@gmail.com', '01-August-2024', 'Bhaktapur, Nepal', 104);
+INSERT INTO Student VALUES (205, 'Ravi', 'Bhandari', 'ravi@gmail.com', '01-August-2024', 'Chitwan, Nepal', 101);
+INSERT INTO Student VALUES (206, 'Maya', 'Sharma', 'maya@gmail.com', '01-August-2024', 'Biratnagar, Nepal', 102);
+INSERT INTO Student VALUES (207, 'Puja', 'KC', 'puja@gmail.com', '01-August-2024', 'Dhulikhel, Nepal', 103);
+
+
+
+INSERT INTO Teacher VALUES (301, 'Ramesh', 'Nepal', 'ramesh@gmail.com', 'Computer Science', '9812345678');
+INSERT INTO Teacher VALUES (302, 'Gita', 'Rai', 'gita@gmail.com', 'Business', '9823456789');
+INSERT INTO Teacher VALUES (303, 'Suman', 'Shrestha', 'suman@gmail.com', 'Mathematics', '9834567890');
+INSERT INTO Teacher VALUES (304, 'Pooja', 'Maharjan', 'pooja@gmail.com', 'Engineering', '9845678901');
+INSERT INTO Teacher VALUES (305, 'Prakash', 'Thapa', 'prakash@gmail.com', 'Computer Science', '9856789012');
+INSERT INTO Teacher VALUES (306, 'Madhavi', 'Joshi', 'madhavi@gmail.com', 'Business', '9867890123');
+INSERT INTO Teacher VALUES (307, 'Binod', 'Khadka', 'binod@gmail.com', 'Mathematics', '9878901234');
+INSERT INTO Teacher VALUES (308, 'Sita', 'Sharma', 'sita.sharma@gmail.com', 'Computer Science', '9889012345');
+
+
+
+INSERT INTO Module VALUES (401, 'Programming Fundamentals', 4, 'Introduction to Program', 101);
+INSERT INTO Module VALUES (402, 'Data Structures', 4, 'Introduction to Data', 101);
+INSERT INTO Module VALUES (403, 'Business Management', 3, 'Business Management', 102);
+INSERT INTO Module VALUES (404, 'Discrete Mathematics', 4, 'Maths for Computing', 103);
+INSERT INTO Module VALUES (405, 'Project Management', 3, 'Managing Projects', 102);
+INSERT INTO Module VALUES (406, 'Database', 4, 'Database Design', 104);
+INSERT INTO Module VALUES (407, 'Advanced Programming', 4, 'Advanced Programming', 103);
+
+
+
+INSERT INTO Announcement VALUES (501, 'Class Schedule', 'The class will be held every Monday.', '10-January-2024', 401);
+INSERT INTO Announcement VALUES (502, 'Project Deadline', 'Project submission due on 25th March.', '01-February-2024', 402);
+INSERT INTO Announcement VALUES (503, 'Assignment 1', 'Assignment 1 is due next week.', '15-February-2024', 403);
+INSERT INTO Announcement VALUES (504, 'Exam Schedule', 'Final exam schedule released.', '01-March-2024', 404);
+INSERT INTO Announcement VALUES (505, 'Important Update', 'Assignment guidelines updated.', '01-April-2024', 405);
+INSERT INTO Announcement VALUES (506, 'Semester Break', 'Semester break starts from next week.', '01-May-2024', 406);
+INSERT INTO Announcement VALUES (507, 'Guest Lecture', 'A guest lecture on advanced programming.', '01-June-2024', 407);
+
+
+
+INSERT INTO Assessment VALUES (601, 'Midterm Exam', '01-June-2024', 40.0, 401);
+INSERT INTO Assessment VALUES (602, 'Final Exam', '15-August-2024', 60.0, 402);
+INSERT INTO Assessment VALUES (603, 'Quiz 1', '10-April-2024', 20.0, 403);
+INSERT INTO Assessment VALUES (604, 'Lab Assignment', '25-May-2024', 50.0, 404);
+INSERT INTO Assessment VALUES (605, 'Presentation', '10-July-2024', 30.0, 405);
+INSERT INTO Assessment VALUES (606, 'Project Report', '20-June-2024', 40.0, 406);
+INSERT INTO Assessment VALUES (607, 'Class Participation', '30-May-2024', 10.0, 407);
+
+
+
+INSERT INTO Resources VALUES (701, 'Lecture Slides', 'PDF', 60, 401);
+INSERT INTO Resources VALUES (702, 'Lab Manual', 'PDF', 120, 402);
+INSERT INTO Resources VALUES (703, 'Case Study', 'Document', 180, 403);
+INSERT INTO Resources VALUES (704, 'Tutorial Video', 'Video', 90, 404);
+INSERT INTO Resources VALUES (705, 'Assignment Guidelines', 'Document', 30, 405);
+INSERT INTO Resources VALUES (706, 'Research Paper', 'PDF', 200, 406);
+INSERT INTO Resources VALUES (707, 'Lecture Recording', 'Video', 150, 407);
+
+
+
+INSERT INTO Result VALUES (801, 85.0, 'Midterm Exam', 201, 601);
+INSERT INTO Result VALUES (802, 70.0, 'Final Exam', 202, 602);
+INSERT INTO Result VALUES (803, 95.0, 'Quiz 1', 203, 603);
+INSERT INTO Result VALUES (804, 88.0, 'Lab Assignment', 204, 604);
+INSERT INTO Result VALUES (805, 90.0, 'Presentation', 205, 605);
+INSERT INTO Result VALUES (806, 92.0, 'Project Report', 206, 606);
+INSERT INTO Result VALUES (807, 87.0, 'Class Participation', 207, 607);
+
+
+
+INSERT INTO StudentModuleAssessment VALUES (201, 401, 601);
+INSERT INTO StudentModuleAssessment VALUES (202, 402, 602);
+INSERT INTO StudentModuleAssessment VALUES (203, 403, 603);
+INSERT INTO StudentModuleAssessment VALUES (204, 404, 604);
+INSERT INTO StudentModuleAssessment VALUES (205, 405, 605);
+INSERT INTO StudentModuleAssessment VALUES (206, 406, 606);
+INSERT INTO StudentModuleAssessment VALUES (207, 407, 607);
+
+
+
+INSERT INTO StudentModuleResource VALUES (201, 401, 701);
+INSERT INTO StudentModuleResource VALUES (202, 402, 702);
+INSERT INTO StudentModuleResource VALUES (203, 403, 703);
+INSERT INTO StudentModuleResource VALUES (204, 404, 704);
+INSERT INTO StudentModuleResource VALUES (205, 405, 705);
+INSERT INTO StudentModuleResource VALUES (206, 406, 706);
+INSERT INTO StudentModuleResource VALUES (207, 407, 707);
+
+
+
+INSERT INTO StudentModule VALUES (201, 401, 101);
+INSERT INTO StudentModule VALUES (202, 402, 101);
+INSERT INTO StudentModule VALUES (203, 403, 102);
+INSERT INTO StudentModule VALUES (204, 404, 103);
+INSERT INTO StudentModule VALUES (205, 405, 101);
+INSERT INTO StudentModule VALUES (206, 406, 102);
+INSERT INTO StudentModule VALUES (207, 407, 103);
+
+
+
+INSERT INTO StudentModuleTeacher VALUES (201, 401, 301);
+INSERT INTO StudentModuleTeacher VALUES (202, 402, 302);
+INSERT INTO StudentModuleTeacher VALUES (203, 403, 303);
+INSERT INTO StudentModuleTeacher VALUES (204, 404, 304);
+INSERT INTO StudentModuleTeacher VALUES (205, 405, 305);
+INSERT INTO StudentModuleTeacher VALUES (206, 406, 306);
+INSERT INTO StudentModuleTeacher VALUES (207, 407, 307);
+INSERT INTO StudentModuleTeacher VALUES (201, 401, 308);
+INSERT INTO StudentModuleTeacher VALUES (202, 402, 308);
+
+
+
+INSERT INTO ModuleAnnouncement VALUES (501, 401, 301, '10-January-2024', 'Class Schedule', 'The class will be held every Monday.');
+INSERT INTO ModuleAnnouncement VALUES (502, 402, 302, '01-February-2024', 'Project Deadline', 'Project due on 25th March.');
+INSERT INTO ModuleAnnouncement VALUES (503, 403, 303, '15-February-2024', 'Assignment 1', 'Assignment 1 is due next week.');
+INSERT INTO ModuleAnnouncement VALUES (504, 404, 304, '01-March-2024', 'Exam Schedule', 'Final exam schedule released.');
+INSERT INTO ModuleAnnouncement VALUES (505, 405, 305, '01-April-2024', 'Important Update', 'Assignment guidelines updated.');
+INSERT INTO ModuleAnnouncement VALUES (506, 406, 306, '01-May-2024', 'Semester Break', 'Semester break starts from next week.');
+INSERT INTO ModuleAnnouncement VALUES (507, 407, 307, '01-June-2024', 'Guest Lecture', 'A lecture on programming techniques.');
+INSERT INTO ModuleAnnouncement VALUES (508, 401, 308, '15-January-2024', 'New Lecture Notes', 'Lecture notes have been uploaded.');
+

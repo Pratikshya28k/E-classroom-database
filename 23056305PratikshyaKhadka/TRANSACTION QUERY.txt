@@ -1,0 +1,118 @@
+TRANSACTION QUERY
+
+1. Identify the module that has the latest assessment deadline.
+
+SELECT 
+    ModuleName, 
+    AssessmentTitle, 
+    AssessmentDeadline
+FROM (
+    SELECT 
+        Module.ModuleName, 
+        Assessment.AssessmentTitle, 
+        Assessment.AssessmentDeadline
+    FROM 
+        Assessment
+    JOIN 
+        Module ON Assessment.ModuleID = Module.ModuleID
+    ORDER BY 
+        Assessment.AssessmentDeadline DESC
+)
+WHERE ROWNUM = 1;
+
+
+2. Find the top three students who have the highest total score across all modules.
+
+SELECT 
+    FirstName, 
+    LastName, 
+    TotalScore
+FROM (
+    SELECT 
+        Student.FirstName, 
+        Student.LastName, 
+        SUM(Result.TotalMarks) AS TotalScore
+    FROM 
+        Result
+    JOIN 
+        Student ON Result.StudentID = Student.StudentID
+    GROUP BY 
+        Student.StudentID, Student.FirstName, Student.LastName
+    ORDER BY 
+        TotalScore DESC
+)
+WHERE ROWNUM <= 3;
+
+
+3. Find the total number of assessments for each program and the average score across all
+assessments in those programs.
+
+
+SELECT 
+    Program.ProgramName, 
+    COUNT(Assessment.AssessmentID) AS TotalAssessments, 
+    AVG(Result.TotalMarks) AS AverageScore
+FROM 
+    Program
+JOIN 
+    Module ON Program.ProgramID = Module.ProgramID
+JOIN 
+    Assessment ON Module.ModuleID = Assessment.ModuleID
+JOIN 
+    Result ON Assessment.AssessmentID = Result.AssessmentID
+GROUP BY 
+    Program.ProgramName;
+
+
+
+4. List the students who have scored above the average score in the ‘Databases’ module.
+
+SELECT 
+    Student.FirstName, 
+    Student.LastName, 
+    Result.TotalMarks
+FROM 
+    Student
+JOIN 
+    Result ON Student.StudentID = Result.StudentID
+JOIN 
+    Assessment ON Result.AssessmentID = Assessment.AssessmentID
+JOIN 
+    Module ON Assessment.ModuleID = Module.ModuleID
+WHERE 
+    Module.ModuleName = 'Databases' 
+    AND Result.TotalMarks > (
+        SELECT 
+            AVG(Result.TotalMarks)
+        FROM 
+            Result
+        JOIN 
+            Assessment ON Result.AssessmentID = Assessment.AssessmentID
+        JOIN 
+            Module ON Assessment.ModuleID = Module.ModuleID
+        WHERE 
+            Module.ModuleName = 'Databases');
+
+
+
+5. Display whether a student has passed or failed as remarks as per their total aggregate
+marks obtained in a particular module. (NOTE: Consider total aggregate marks equal
+to or above 40 is pass , below 40 is fail)
+
+SELECT 
+    Student.FirstName, 
+    Student.LastName, 
+    Module.ModuleName, 
+    Result.TotalMarks, 
+    CASE 
+        WHEN Result.TotalMarks >= 40 THEN 'Pass'
+        ELSE 'Fail'
+    END AS Remarks
+FROM 
+    Student
+JOIN 
+    Result ON Student.StudentID = Result.StudentID
+JOIN 
+    Assessment ON Result.AssessmentID = Assessment.AssessmentID
+JOIN 
+    Module ON Assessment.ModuleID = Module.ModuleID;

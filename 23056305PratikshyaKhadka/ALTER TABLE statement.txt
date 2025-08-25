@@ -1,0 +1,6 @@
+ALTER TABLE Result
+    ADD Grade VARCHAR(5);
+
+
+ALTER TABLE Result
+    ADD Feedback VARCHAR(50);

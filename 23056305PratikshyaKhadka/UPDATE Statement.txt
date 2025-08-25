@@ -1,0 +1,34 @@
+ UPDATE Result
+    SET Grade = 'A', Feedback = 'Excellent performance, keep it up'
+    WHERE ResultID = 801;
+
+
+ UPDATE Result
+    SET Grade = 'B', Feedback = 'Good work, but room for improvement'
+    WHERE ResultID = 802;
+
+
+ UPDATE Result
+    SET Grade = 'A+', Feedback = 'Outstanding performance'
+    WHERE ResultID = 803;
+
+
+ UPDATE Result
+    SET Grade = 'A-', Feedback = 'Very good, but could be more detailed'
+    WHERE ResultID = 804;
+
+
+ UPDATE Result
+    SET Grade = 'A', Feedback = 'Great presentation, very clear'
+    WHERE ResultID = 805;
+
+
+ UPDATE Result
+    SET Grade = 'A+', Feedback = 'Excellent project, well-researched and presented'
+    WHERE ResultID = 806;
+
+
+ UPDATE Result
+    SET Grade = 'B+', Feedback = 'Good participation'
+    WHERE ResultID = 807;
+

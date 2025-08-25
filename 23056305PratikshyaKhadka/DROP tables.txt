@@ -1,0 +1,15 @@
+DROP tables
+
+DROP TABLE Student;
+DROP TABLE Program;
+DROP TABLE Teacher;
+DROP TABLE Module;
+DROP TABLE StudentModule;
+DROP TABLE Announcement;
+DROP TABLE Assessment;
+DROP TABLE Resources;
+DROP TABLE Result;
+DROP TABLE StudentModuleAssessment;
+DROP TABLE StudentModuleResources;
+DROP TABLE StudentModuleTeacher;
+DROP TABLE ModuleAnnouncement;

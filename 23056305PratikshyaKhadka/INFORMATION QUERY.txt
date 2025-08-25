@@ -1,0 +1,92 @@
+INFORMATION QUERY
+
+1. List the programs that are available in the college and the total number of students enrolled in each
+
+SELECT 
+    Program.ProgramName AS Program, 
+    COUNT(Student.StudentID) AS TotalStudents
+FROM 
+    Program
+LEFT JOIN 
+    Student ON Program.ProgramID = Student.ProgramID
+GROUP BY 
+    Program.ProgramName
+ORDER BY 
+    TotalStudents DESC;
+
+
+2. List all the announcements made for a particular module starting from 1st May 2024 to 28th May 2024.
+
+SELECT 
+    ma.AnnouncementID,
+    ma.ModuleID,
+    ma.TeacherID,
+    ma.AnnouncementDate,
+    ma.AnnouncementTitle,
+    ma.AnnouncementContent
+FROM 
+    ModuleAnnouncement ma
+WHERE 
+    ma.AnnouncementDate BETWEEN TO_DATE('01-May-2024', 'DD-MON-YYYY') 
+                            AND TO_DATE('28-May-2024', 'DD-MON-YYYY')
+ORDER BY 
+    ma.AnnouncementDate;
+
+
+
+3. List the names of all modules that begin with the letter 'D', along with the total number of resources uploaded for those modules.
+
+SELECT 
+    Module.ModuleName AS Module, 
+    COUNT(Resources.ResourceID) AS TotalResources
+FROM 
+    Module
+LEFT JOIN 
+    Resources ON Module.ModuleID = Resources.ModuleID
+WHERE 
+    Module.ModuleName LIKE 'D%'
+GROUP BY 
+    Module.ModuleName;
+
+
+4. List the names of all students along with their enrolled program who have not submitted
+any assessments for a particular module.
+
+SELECT 
+    Student.FirstName, 
+    Student.LastName, 
+    Program.ProgramName, 
+    Module.ModuleName
+FROM 
+    Student
+JOIN 
+    Program ON Student.ProgramID = Program.ProgramID
+JOIN 
+    StudentModule ON Student.StudentID = StudentModule.StudentID
+JOIN 
+    Module ON StudentModule.ModuleID = Module.ModuleID
+LEFT JOIN 
+    Assessment ON Module.ModuleID = Assessment.ModuleID
+LEFT JOIN 
+    Result ON Assessment.AssessmentID = Result.AssessmentID AND Result.StudentID = Student.StudentID
+WHERE 
+    Result.AssessmentID IS NULL;
+
+
+5. List all the teachers who teach more than one module.
+
+
+SELECT 
+    Teacher.TeacherFirstName, 
+    Teacher.TeacherLastName, 
+    COUNT(DISTINCT StudentModuleTeacher.ModuleID) AS TotalModules
+FROM 
+    Teacher
+JOIN 
+    StudentModuleTeacher ON Teacher.TeacherID= StudentModuleTeacher.TeacherID
+GROUP BY 
+    Teacher.TeacherID, Teacher.TeacherFirstName, Teacher.TeacherLastName
+HAVING 
+    COUNT(DISTINCT StudentModuleTeacher.ModuleID) > 1;
+
+
